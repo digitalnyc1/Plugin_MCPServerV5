@@ -43,7 +43,7 @@ public sealed class McpServerPlugin : IGeniePlugin
 
     public string Id => "genie.mcpserver";
     public string Name => "MCP Server";
-    public string Version => "1.0";
+    public string Version => "1.0.1";
     public string Author => "Plugin_MCPServerV5";
     public string Description => "Runs an MCP server so AI clients can read DragonRealms game text and send commands.";
     public string MinHostVersion => "5.0.0";
@@ -480,7 +480,7 @@ public sealed class McpServerPlugin : IGeniePlugin
             },
             "command"),
         Tool("list_items",
-            "Send an inventory command (for example 'INV CLOTHS FULL') and return the items it lists as {id, container, name}.",
+            "Send an inventory command (for example 'INV LIST') and return the items it lists as {id, container, name}.",
             new JsonObject
             {
                 ["command"] = Prop("string", "The inventory command to send."),
