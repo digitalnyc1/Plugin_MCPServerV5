@@ -10,7 +10,7 @@
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
     <LangVersion>latest</LangVersion>
-    <RootNamespace>Plugin_MCPServerV5</RootNamespace>
+    <RootNamespace>Genie.Plugins.MCPServer</RootNamespace>
     <AssemblyName>Plugin_MCPServerV5</AssemblyName>
     <Version>1.1.0</Version>
   </PropertyGroup>
