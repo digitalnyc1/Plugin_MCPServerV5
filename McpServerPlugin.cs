@@ -471,9 +471,8 @@ public sealed class McpServerPlugin : IGeniePlugin
             new JsonObject
             {
                 ["command"] = Prop("string", "The command text to send."),
-                ["waitForReply"] = Prop("boolean", "If false, return 'Sent: <command>' immediately. Default true."),
-                ["timeoutMs"] = Prop("integer", "How long to wait for the prompt before returning what was received. Clamped to 0-60000. Default 5000."),
-                ["waitForRoundtime"] = Prop("boolean", "Wait for roundtime to end before sending. Default false."),
+                ["timeoutMs"] = Prop("integer", "How long to wait for the prompt before returning what was received. 0 returns without waiting for the reply. Clamped to 0-60000. Default 5000."),
+                ["waitForRoundtime"] = Prop("boolean", "Wait for roundtime to end before sending. Default true."),
                 ["source"] = Prop("string", "Reply source: 'text', 'xml' or 'all'. Default 'text'."),
                 ["window"] = Prop("string", "Text lines from this game window: 'main' (default) or a stream name such as 'inv'."),
                 ["includeAllWindows"] = Prop("boolean", "Include reply text from every window, not only main. Default false.")
@@ -561,18 +560,12 @@ public sealed class McpServerPlugin : IGeniePlugin
         var cmd = ArgString(args, "command");
         if (string.IsNullOrWhiteSpace(cmd)) return TextResult("command is required", true);
         if (_host == null) return TextResult("Host not initialized", true);
-        var waitForReply = ArgBool(args, "waitForReply") ?? true;
         var timeoutMs = TimeoutArg(args);
-        var waitForRoundtime = ArgBool(args, "waitForRoundtime") ?? false;
+        var waitForRoundtime = ArgBool(args, "waitForRoundtime") ?? true;
         var source = ArgSource(args);
         var window = WindowFilter(args);
         return Serialized(() =>
         {
-            if (!waitForReply)
-            {
-                Send(cmd);
-                return TextResult("Sent: " + cmd);
-            }
             var (baseline, promptReceived) = SendAndWaitForPrompt(cmd, timeoutMs, waitForRoundtime);
             lock (_lock)
             {
