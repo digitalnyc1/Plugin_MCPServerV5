@@ -30,7 +30,7 @@ Copy `Plugin_MCPServerV5.dll` into your Genie 5 plugins folder:
 
 Then reconnect (plugins load on connect), use **Plugins → Load → Plugin_MCPServerV5.dll**, or type `#plugin load Plugin_MCPServerV5`. The server starts on load and echoes the listening address.
 
-Type `/mcpserver` to echo the endpoint again.
+Type `/mcpserver` to check whether the server is running and echo the address it's listening on.
 
 To update the plugin, close Genie 5 before replacing the DLL. Genie loads every DLL in the Plugins folder at startup and keeps the file locked while it's loaded, and an unloaded plugin's file can stay locked until .NET garbage-collects it.
 
@@ -73,7 +73,6 @@ Supported MCP methods: `initialize`, `ping`, `tools/list`, `tools/call`. Notific
 - Roundtime comes from Genie's `$roundtime`, read at each prompt. Genie already corrects it for server clock skew and adds your `RoundTimeOffset` setting, so it can be a second or so longer than the game's `Roundtime: N sec.`
 - Buffering stops when the plugin is disabled; the server keeps running. Unloading the plugin stops the server.
 - There is no authentication. Keep the host on `localhost` unless you trust the network, since `send_command` can control your character.
-- Stay at the keyboard while an AI client is connected. DragonRealms' [scripting policy](https://elanthipedia.play.net/Policy:Scripting_policy) requires you to remain responsive, and the Genie 5 plugin contract says plugins must not run automation while you're away. See Genie 5's `docs/POLICY.md`.
 
 ## Client configuration
 
@@ -99,7 +98,3 @@ Or call the server directly:
 ```powershell
 Invoke-RestMethod -Uri http://localhost:8765/mcp/ -Method Post -ContentType application/json -Body '{"jsonrpc":"2.0","id":1,"method":"tools/list"}'
 ```
-
-## License
-
-[MIT](LICENSE.txt)

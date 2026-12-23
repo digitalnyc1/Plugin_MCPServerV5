@@ -12,7 +12,7 @@
     <LangVersion>latest</LangVersion>
     <RootNamespace>Plugin_MCPServerV5</RootNamespace>
     <AssemblyName>Plugin_MCPServerV5</AssemblyName>
-    <Version>1.0.1</Version>
+    <Version>1.1.0</Version>
   </PropertyGroup>
 
   <ItemGroup>

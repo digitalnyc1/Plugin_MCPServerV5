@@ -43,7 +43,7 @@ public sealed class McpServerPlugin : IGeniePlugin
 
     public string Id => "genie.mcpserver";
     public string Name => "MCP Server";
-    public string Version => "1.0.1";
+    public string Version => "1.1.0";
     public string Author => "Plugin_MCPServerV5";
     public string Description => "Runs an MCP server so AI clients can read DragonRealms game text and send commands.";
     public string MinHostVersion => "5.0.0";
@@ -89,9 +89,10 @@ public sealed class McpServerPlugin : IGeniePlugin
         }
         else
         {
+            // Report the bound prefix; the MCPServer variables may have changed since startup.
             lock (_serverLock)
                 _host?.Echo(_listener is { IsListening: true }
-                    ? $"MCP Server listening at {Endpoint()}"
+                    ? $"MCP Server listening at {_listener.Prefixes.First()}"
                     : "MCP Server is not running. Type /mcpserver restart to start it.");
         }
         return null;
